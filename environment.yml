@@ -1,0 +1,22 @@
+name: gemma2_adalora
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch>=2.2
+  - torchvision
+  - torchaudio
+  - cudatoolkit=12.1  # 如果是A6000 / CUDA 12.x
+  - pip:
+      - transformers>=4.41
+      - peft>=0.10.0
+      - accelerate>=0.29.0
+      - bitsandbytes>=0.43.1
+      - sentencepiece
+      - scikit-learn>=1.3
+      - pandas
+      - numpy
+      - tqdm
+      - pyyaml

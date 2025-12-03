@@ -1,0 +1,37 @@
+
+model:
+  path: /home/xuehaoyu/models/deberta-large
+  max_seq_length: 384          # 增加到384，捕捉更多上下文
+  gradient_checkpointing: false
+  num_labels: 2
+
+lora:
+  r: 8                        # 增加到32
+  lora_alpha: 32              # 增加到64
+  lora_dropout: 0.1          # 降低到0.05
+  target_modules: ["query_proj", "value_proj", "key_proj","dense"]
+  bias: "none"
+
+training:
+  batch_size: 8               # 减小batch size
+  eval_batch_size: 32
+  num_epochs: 10              # 增加到15
+  learning_rate: 2e-5        # 降低学习率
+  weight_decay: 0.1         # 增加正则化
+  warmup_ratio: 0.06
+  max_grad_norm:  0.5
+  seed: 42
+  fp16: false
+
+data:
+  train_csv: ./data/train_data.csv
+  val_csv: ./data/val_data.csv
+  test_csv: ./data/test_data.csv
+  text_column: text
+  label_column: label
+
+output:
+  dir: ./output_emotion2
+  result_csv: ./output_emotion2/result.csv
+  save_total_limit: 5
+  
